@@ -1,0 +1,106 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP) -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparky's Meaning Homes — DNA Civilization Euclid</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#050d18;color:#eaf6ff;text-align:center}
+h1{margin:.4em .2em .1em;font-size:clamp(22px,5vw,42px)}.sub{opacity:.9;max-width:780px;margin:auto;padding:0 12px}
+canvas{background:radial-gradient(circle at 50% 35%,#123a5c,#050d18 72%);border:2px solid #2ea6ff;border-radius:16px;max-width:97vw;height:auto;box-shadow:0 0 42px #0a4d80}
+button{background:#0e2c47;color:#fff;border:2px solid #2ea6ff;border-radius:12px;padding:11px 15px;margin:5px;font-size:15px;cursor:pointer}
+button:hover{background:#17517f}button.on{background:#1b6cae;border-color:#ffd75e}
+#hud{font-size:17px;margin:10px;line-height:1.5}.gold{color:#ffd75e}.heart{color:#39b6ff}.bad{color:#ff8a8a}
+#msg{min-height:2.6em;max-width:780px;margin:auto;padding:6px 12px;font-size:17px}
+label{font-size:15px}input[type=range]{width:220px;vertical-align:middle}
+.limits{opacity:.78;font-size:13px;max-width:780px;margin:14px auto;padding:0 12px;line-height:1.5}
+</style></head><body>
+<h1>🦫🏠 Sparky's Meaning Homes <span class="heart">💙</span></h1>
+<p class="sub">Sparky keeps every meaning's own home so stories don't melt into one.
+64 little agents carry symbols. Pull them gently toward their own anchor, pay repair,
+and never force every story into a single home.</p>
+<div id="hud"></div>
+<canvas id="c" width="920" height="460"></canvas>
+<div id="msg"></div>
+<div>
+<label>Euclid pull α <b id="av">0.20</b> <input id="alpha" type="range" min="0" max="100" value="20"></label>
+</div>
+<div>
+<button id="bPlural" class="on" onclick="setMode(true)">🏠 Plural anchors</button>
+<button id="bSingle" onclick="setMode(false)">🕳️ One attractor for all</button>
+<button onclick="storm()">🌩️ Mutation storm</button>
+<button onclick="repair()">🔧 Pay repair</button>
+<button onclick="loseShards()">💥 Lose 75% shards</button>
+<button onclick="observe()">👁️ Observe read-only</button>
+<button onclick="reset()">↺ New civilization</button>
+</div>
+<p class="limits">Classical toy only. "DNA" = inherited symbol metaphor, no genetics claim.
+"Qualia symbols" = meaning labels, no consciousness claim. "Planck gate" = resolution
+deadband, not the Planck constant. Measured in the repo (V3 10/10 both seed sets,
+FAILs kept): α=0.2 MSE 0.200 vs α=1 MSE 1.012 · plural diversity ratio 0.991 vs
+single attractor 0.0014 · equal-budget holographic corr 1.000 vs localized 0.809 ·
+unpaid eternity MSE 0.040→0.791, paid repair holds ≈0.0017 at ~20× ledger cost ·
+observer read-only diff exactly 0.0. Zero external replication.
+From Fredericton, disability-led. Check first. Keep the break. No one left behind. 💙</p>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const N=64,K=6,COLORS=['#39b6ff','#ffd75e','#7dff9a','#ff9ad5','#c39aff','#ffb26b'];
+const HOMES=COLORS.map((c,i)=>{const a=i/K*Math.PI*2-Math.PI/2;return{x:460+Math.cos(a)*300,y:230+Math.sin(a)*150,c}});
+let agents=[],plural=true,ledger=0,round=0,shards=100,msg='';
+function alpha(){return document.getElementById('alpha').value/100}
+document.getElementById('alpha').oninput=e=>document.getElementById('av').textContent=(e.target.value/100).toFixed(2);
+function setMsg(m){msg=m;document.getElementById('msg').textContent=m}
+function reset(){agents=[];ledger=0;round=0;shards=100;
+ for(let i=0;i<N;i++){const k=i%K,h=HOMES[k];
+  agents.push({k,x:h.x+(Math.random()-.5)*130,y:h.y+(Math.random()-.5)*90,vx:0,vy:0})}
+ setMsg('New civilization: 6 meanings, 6 homes. Pull gently (α≈0.2), or try α=1 and watch local truth die.')}
+function setMode(p){plural=p;
+ document.getElementById('bPlural').className=p?'on':'';
+ document.getElementById('bSingle').className=p?'':'on';
+ setMsg(p?'Plural anchors: each meaning keeps its own home. Diversity survives (measured ratio 0.991).'
+         :'One attractor for all: every story forced into one home. Watch diversity melt (measured ratio 0.0014).')}
+function storm(){agents.forEach(a=>{a.x+=(Math.random()-.5)*90;a.y+=(Math.random()-.5)*70;
+ if(Math.random()<.12)a.k=(a.k+1+Math.floor(Math.random()*(K-1)))%K});
+ setMsg('Mutation storm! Symbols drift and some change meaning. Unpaid, drift wins — eternity is a subscription.')}
+function repair(){let cost=0;agents.forEach(a=>{const h=HOMES[a.k];
+  const d=Math.hypot(h.x-a.x,h.y-a.y);cost+=d/400;a.x+=(h.x-a.x)*.55;a.y+=(h.y-a.y)*.55});
+ ledger+=cost;setMsg('Repair paid: ledger +'+cost.toFixed(2)+'. Copies repair each other — measured Hamming 0.012 vs 0.474 unpaid.')}
+function loseShards(){shards=25;
+ setMsg('75% of shards lost. Holographic copies paid before loss rebuild the picture (measured corr 1.000 vs localized 0.809 at equal budget).')}
+function observe(){setMsg('Observer read-only: state diff exactly 0.0. Looking is free; writing back ungated pumps the null.')}
+function diversity(){let s=0,n=0;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+ s+=Math.hypot(agents[i].x-agents[j].x,agents[i].y-agents[j].y);n++}return s/n}
+function step(){const a=alpha();round++;
+ agents.forEach(p=>{const h=plural?HOMES[p.k]:HOMES[0];
+  p.vx+=(h.x-p.x)*a*.012+(Math.random()-.5)*.55;
+  p.vy+=(h.y-p.y)*a*.012+(Math.random()-.5)*.55;
+  p.vx*=.90;p.vy*=.90;p.x+=p.vx;p.y+=p.vy;
+  p.x=Math.max(14,Math.min(906,p.x));p.y=Math.max(14,Math.min(446,p.y))});
+ draw();
+ if(round%12===0){const d=diversity();
+  document.getElementById('hud').innerHTML=
+   'α=<b>'+a.toFixed(2)+'</b> · '+(plural?'🏠 plural anchors':'🕳️ <span class="bad">single attractor</span>')+
+   ' · diversity <b class="'+(d>120?'gold':'bad')+'">'+d.toFixed(0)+'</b>'+
+   ' · shards <b>'+shards+'%</b> · repair ledger <b class="gold">'+ledger.toFixed(2)+'</b>'+
+   (d<45?' · <span class="bad">stories melted into one!</span>':' · <span class="heart">meanings alive 💙</span>')}}
+function draw(){x.clearRect(0,0,920,460);
+ // holographic shard grid
+ x.strokeStyle='rgba(57,182,255,.13)';x.lineWidth=1;
+ for(let i=0;i<=12;i++){x.beginPath();x.moveTo(i*920/12,0);x.lineTo(i*920/12,460);x.stroke()}
+ for(let i=0;i<=6;i++){x.beginPath();x.moveTo(0,i*460/6);x.lineTo(920,i*460/6);x.stroke()}
+ // homes
+ HOMES.forEach((h,i)=>{const active=plural||i===0;
+  x.beginPath();x.arc(h.x,h.y,active?30:16,0,7);
+  x.strokeStyle=active?h.c:'rgba(255,255,255,.25)';x.lineWidth=active?3:1;x.stroke();
+  x.fillStyle=active?h.c:'rgba(255,255,255,.35)';x.font='20px system-ui';x.textAlign='center';
+  x.fillText(active?'🏠':'·',h.x,h.y+7)});
+ // links agent -> its anchor (the Euclid pull)
+ x.lineWidth=1;agents.forEach(p=>{const h=plural?HOMES[p.k]:HOMES[0];
+  x.strokeStyle=COLORS[p.k]+'33';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(h.x,h.y);x.stroke()});
+ // agents
+ agents.forEach(p=>{x.beginPath();x.arc(p.x,p.y,6,0,7);x.fillStyle=COLORS[p.k];x.fill();
+  x.strokeStyle='#eaf6ff';x.lineWidth=1;x.stroke()});
+ x.fillStyle='#eaf6ff';x.font='15px system-ui';x.textAlign='left';
+ x.fillText('🦫 Sparky checks first',14,24);
+ x.textAlign='right';x.fillText('shards '+shards+'%',906,24)}
+reset();setInterval(step,50);
+</script></body></html>

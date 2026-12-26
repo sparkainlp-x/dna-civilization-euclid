@@ -3,7 +3,7 @@
 
 # DNA Civilization Euclid — classical toy
 
-Sparky checks the symbols first: a shared meaning survives only if someone pays to repair it.
+Sparky keeps every meaning's own home so stories don't melt into one. 🦫💙
 
 Classical toy simulation only. "DNA program" = inherited discrete symbol
 sequence (metaphor, no genetics claim). "Civilization" = 64 coupled agent
@@ -27,3 +27,16 @@ forever or drift wins. Eternity is a subscription, not a state.
 
 Run: `python3 sim.py` · `python3 sim_v2.py` · `python3 sim_v3.py` ·
 `python3 -m unittest discover -p 'test_*.py' -v`
+
+## Play
+
+Open `game.html` — **Sparky's Meaning Homes**: steer the Euclid pull α,
+flip plural anchors vs one attractor for all, storm mutations, pay
+repair, lose 75% of holographic shards, observe read-only. Watch
+diversity live or melt.
+
+## Full analysis
+
+See `REPORT.md` for the complete scientific analysis: score history
+(V1 8/10, V2 A 10/10 B 9/10, V3 10/10 both, FAILs kept), every measured
+number, honest limits, and next falsifiable steps.
