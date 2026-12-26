@@ -28,6 +28,13 @@ forever or drift wins. Eternity is a subscription, not a state.
 Run: `python3 sim.py` · `python3 sim_v2.py` · `python3 sim_v3.py` ·
 `python3 -m unittest discover -p 'test_*.py' -v`
 
+## The 6 meanings
+
+Abstract symbol labels in the model, named for the public game:
+1. 🪪 Identity · 2. 🎭 Culture · 3. 📖 Story · 4. 🗣️ Language ·
+5. 💙 Dignity · 6. 🕯️ Memory. Each meaning keeps its own anchor-home;
+names are labels only, no consciousness claim.
+
 ## Play
 
 Open `game.html` — **Sparky's Meaning Homes**: steer the Euclid pull α,

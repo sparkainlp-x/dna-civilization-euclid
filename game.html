@@ -17,7 +17,8 @@ label{font-size:15px}input[type=range]{width:220px;vertical-align:middle}
 <h1>🦫🏠 Sparky's Meaning Homes <span class="heart">💙</span></h1>
 <p class="sub">Sparky keeps every meaning's own home so stories don't melt into one.
 64 little agents carry symbols. Pull them gently toward their own anchor, pay repair,
-and never force every story into a single home.</p>
+and never force every story into a single home.<br>
+🪪 Identity · 🎭 Culture · 📖 Story · 🗣️ Language · 💙 Dignity · 🕯️ Memory</p>
 <div id="hud"></div>
 <canvas id="c" width="920" height="460"></canvas>
 <div id="msg"></div>
@@ -44,6 +45,7 @@ From Fredericton, disability-led. Check first. Keep the break. No one left behin
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 const N=64,K=6,COLORS=['#39b6ff','#ffd75e','#7dff9a','#ff9ad5','#c39aff','#ffb26b'];
+const NAMES=['Identity','Culture','Story','Language','Dignity','Memory'];
 const HOMES=COLORS.map((c,i)=>{const a=i/K*Math.PI*2-Math.PI/2;return{x:460+Math.cos(a)*300,y:230+Math.sin(a)*150,c}});
 let agents=[],plural=true,ledger=0,round=0,shards=100,msg='';
 function alpha(){return document.getElementById('alpha').value/100}
@@ -92,7 +94,8 @@ function draw(){x.clearRect(0,0,920,460);
   x.beginPath();x.arc(h.x,h.y,active?30:16,0,7);
   x.strokeStyle=active?h.c:'rgba(255,255,255,.25)';x.lineWidth=active?3:1;x.stroke();
   x.fillStyle=active?h.c:'rgba(255,255,255,.35)';x.font='20px system-ui';x.textAlign='center';
-  x.fillText(active?'🏠':'·',h.x,h.y+7)});
+  x.fillText(active?'🏠':'·',h.x,h.y+7);
+  x.font='13px system-ui';x.fillText(NAMES[i],h.x,h.y+(active?48:32))});
  // links agent -> its anchor (the Euclid pull)
  x.lineWidth=1;agents.forEach(p=>{const h=plural?HOMES[p.k]:HOMES[0];
   x.strokeStyle=COLORS[p.k]+'33';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(h.x,h.y);x.stroke()});
