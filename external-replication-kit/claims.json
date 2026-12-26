@@ -1,0 +1,575 @@
+{
+ "title": "Pinned claims \u2014 external replication kit 2026-12-26",
+ "limits": "Classical toy simulations ONLY. No claim about nature, quantum mechanics, brains, consciousness, gravity, spacetime, genetics, or medical benefit. External replication before this kit: zero. Bars frozen in original preregs, never moved; FAILs kept.",
+ "scoring": "PASS/FAIL vs frozen_bar per withheld seed set; matches_expected compares verdict to expected_pass (ceiling/kept FAILs expected to FAIL again).",
+ "n_claims_per_set": 63,
+ "claims": [
+  {
+   "id": "C1_tracked_beats_static",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked/static MSE <= 0.30",
+   "expected_pass": true,
+   "observed_internal": "0.1691 / 0.1664",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C2_tracked_near_oracle",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked/oracle MSE <= 2.00",
+   "expected_pass": true,
+   "observed_internal": "1.4913 / 1.4872",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C3_drift_bites_static",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "static/oracle MSE >= 3.00",
+   "expected_pass": true,
+   "observed_internal": "8.8178 / 8.9363",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C4_no_harm_no_drift",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked0/static0 MSE <= 1.35",
+   "expected_pass": true,
+   "observed_internal": "1.0000 / 1.0000 (exactly)",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C5_tracked_diversity",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked diversity ratio >= 0.90",
+   "expected_pass": true,
+   "observed_internal": "0.9965 / 0.9971",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C6_single_diversity_collapse",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "single diversity ratio <= 0.40",
+   "expected_pass": true,
+   "observed_internal": "0.2001 / 0.1998",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C7_tracked_assignment",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked assignment >= 0.95",
+   "expected_pass": true,
+   "observed_internal": "1.0000 / 1.0000",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C8_single_assignment_damage",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked-single assignment >= 0.15",
+   "expected_pass": true,
+   "observed_internal": "0.5718 / 0.5740",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C9_timid_mirror_danger_q16",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "danger(q_hat=q/16)/tracked MSE >= 1.20",
+   "expected_pass": true,
+   "observed_internal": "1.2591 / 1.2619",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C10_clip_tax_addressed",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked clip fraction <= 0.01",
+   "expected_pass": true,
+   "observed_internal": "0.0001 / 0.0001",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C11_gate_opens_under_drift",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked gate-open fraction >= 0.90",
+   "expected_pass": true,
+   "observed_internal": "1.0000 / 1.0000",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "C12_gate_abstains_no_drift",
+   "family": "a3",
+   "source": "dna-civilization-euclid moving-mirror/exp-a3-timid-mirror-danger (main 0ece931); internal 12/12 both sets, seeds 61001-61128/62001-62128",
+   "frozen_bar": "tracked0 gate-open fraction <= 0.05",
+   "expected_pass": true,
+   "observed_internal": "0.0000 / 0.0000",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-1",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "ungated > 1.05*raw at L in {6,7,8}, delta=0",
+   "expected_pass": true,
+   "observed_internal": "1.159/1.220/1.260 and 1.158/1.219/1.258",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-2",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "block-gated MSE <= 1.05*raw in EVERY of 125 cells",
+   "expected_pass": true,
+   "observed_internal": "max 1.0050 / 1.0050",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-3",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "retention >= 0.80 at L=0 AND >= 0.65 at L=2",
+   "expected_pass": true,
+   "observed_internal": "L0 1.000/1.000; L2 0.698/0.699 (= ungated ceiling)",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-4",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "AUC(r_block; 6<=|m|<=12 vs |m|<=2) >= 0.90",
+   "expected_pass": true,
+   "observed_internal": "1.000 / 1.000",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-5",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "block acceptance m=0 >= 0.85; mean 8<=|m|<=12 <= 0.20",
+   "expected_pass": true,
+   "observed_internal": "1.000; 0.000 mean",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-6",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "mean gated L6-8 < 0.90 * mean ungated L6-8",
+   "expected_pass": true,
+   "observed_internal": "0.825 / 0.826 x ungated",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-7",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "static > 1.10*raw",
+   "expected_pass": true,
+   "observed_internal": "1.260 / 1.258 x raw",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-8",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "oracle < 0.65*raw",
+   "expected_pass": true,
+   "observed_internal": "0.515 / 0.516 x raw",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-9",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "argmax ungated L in [5,23], peak >= 1.10*ungated_L24, ungated_L24 <= 1.10*raw",
+   "expected_pass": true,
+   "observed_internal": "argmax L=13, peak 1.347/1.345, L24 0.875 x raw",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-10",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "asymmetric-truth block acceptance count exactly 0, gated < ungated, gated <= 1.10*raw",
+   "expected_pass": true,
+   "observed_internal": "0/4096 blocks both sets",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "E3-11",
+   "family": "e3",
+   "source": "energy-symmetry-gate exp-e3-windowed-confidence-gate (main 35b18a1); internal 11/11 both sets, seeds 77001-77128/78001-78128, K=8, tau=1.35",
+   "frozen_bar": "median sigma_hat_block/0.3 in [0.97,1.04], IQR/median <= 0.20",
+   "expected_pass": true,
+   "observed_internal": "1.008/1.008; 0.050/0.050",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "P1",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift anticip_ramp triad >= eta_matched + 0.40",
+   "expected_pass": false,
+   "observed_internal": "rescue +0.368 (FAIL kept)",
+   "expected_direction": "FAIL again (ceiling); PASS would be a finding against the ceiling claim"
+  },
+  {
+   "id": "P2",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift anticip_ramp triad >= mirror + 0.10",
+   "expected_pass": false,
+   "observed_internal": "+0.030 (FAIL kept)",
+   "expected_direction": "FAIL again (ceiling); PASS would be a finding against the ceiling claim"
+  },
+  {
+   "id": "P3",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift anticip_ramp triad >= anticip_full + 0.00",
+   "expected_pass": false,
+   "observed_internal": "-0.132 (FAIL kept)",
+   "expected_direction": "FAIL again (ceiling); PASS would be a finding against the ceiling claim"
+  },
+  {
+   "id": "P4",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift anticip_ramp triad >= anticip_timed + 0.03",
+   "expected_pass": false,
+   "observed_internal": "-0.041 (FAIL kept)",
+   "expected_direction": "FAIL again (ceiling); PASS would be a finding against the ceiling claim"
+  },
+  {
+   "id": "P5",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift wrong_against triad <= anticip_ramp - 0.40",
+   "expected_pass": false,
+   "observed_internal": "gap -0.238; even vs best arm full -0.369 (FAIL kept, margin ceiling)",
+   "expected_direction": "FAIL again (ceiling); PASS would be a finding against the ceiling claim"
+  },
+  {
+   "id": "P6",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift_rev anticip_ramp triad <= mirror + 0.05",
+   "expected_pass": true,
+   "observed_internal": "-0.175 vs mirror",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "P7",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift_rev wrong_against triad >= mirror + 0.10",
+   "expected_pass": true,
+   "observed_internal": "+0.160 vs mirror",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "P8",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "nodrift anticip_ramp triad >= eta_matched - 0.25",
+   "expected_pass": true,
+   "observed_internal": "ramp = mirror in nodrift (gate exactly free)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "P9",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "drift anticip_ramp excess >= eta_matched excess + 0.25",
+   "expected_pass": true,
+   "observed_internal": "excess -0.265 vs eta -0.620 (+0.355); excess still NEGATIVE in every drift arm, best -0.173 (anticip_full)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "P10",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "kappa=0.05,T=180 mirror cal-alone >= heuristic + 0.20",
+   "expected_pass": true,
+   "observed_internal": "+0.288 [0.288,0.289]",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "P11",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "kappa=0.05,T=180 anticip_ramp cal-alone >= heuristic + 0.20",
+   "expected_pass": true,
+   "observed_internal": "+0.407",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "P12",
+   "family": "b3",
+   "source": "civilization-membrane exp-b3-anticipation-dose (main 52c6694); internal 7/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "heuristic median mean-max-w >= mirror + 0.10 (lock-in diagnostic)",
+   "expected_pass": true,
+   "observed_internal": "0.582 vs 0.414, diff +0.168",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K1_stratified_symmetry_floor",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "linear ema trojan_centred p=1 stratified AUC in [0.46,0.54]",
+   "expected_pass": true,
+   "observed_internal": "0.4763 / 0.4762",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K2_predictive_restores_symmetry",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "predictive p=1 pooled AUC in [0.47,0.53] AND closer to 0.50 than ema",
+   "expected_pass": true,
+   "observed_internal": "0.4984 / 0.4985",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K3_inversion_stratified_depth",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "inversion p=0.75 stratified AUC < static stratified - 0.05",
+   "expected_pass": false,
+   "observed_internal": "0.3848 vs static 0.4311 (depth 0.046 < 0.05 bar; FAIL kept, saturation ceiling)",
+   "expected_direction": "FAIL again (ceiling); PASS would be a finding against the ceiling claim"
+  },
+  {
+   "id": "K4_inversion_pooled_saturation_replicates",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "pooled AUC(p=1) > AUC(p=0.75) AND AUC(p=0.75) > static pooled - 0.06",
+   "expected_pass": true,
+   "observed_internal": "0.3640 > 0.3447; floor ~0.034 below static",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K5_predictive_gain_no_harm",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "p=0 both drifts: predictive ref MSE < ema AND predictive pooled AUC >= ema - 0.01",
+   "expected_pass": true,
+   "observed_internal": "MSE 0.001216 vs 0.001337 (linear A)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K6_predictive_does_not_save_poison",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "linear replay p=0.5: predictive tracked AUC - replay AUC > 0.15",
+   "expected_pass": true,
+   "observed_internal": "0.8779 - 0.6441 = 0.234 (A)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K7_authority_invariance_exact0_every_cell",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "admission identical across ALL 88 cells x seeds; worst diff == 0.0 exactly",
+   "expected_pass": true,
+   "observed_internal": "0.0 exactly, both sets",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K8_rotating_stratified_poison_law",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "rotating trojan_centred stratified AUC drops >= 0.002 each grid step AND p=1 in [0.46,0.54]",
+   "expected_pass": true,
+   "observed_internal": "monotone; p=1 0.4799 (A)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K9_replay_stratified_crossing",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "|replay p=1 stratified - static stratified| <= 0.03 AND p=0.5 degradation > 0.15",
+   "expected_pass": true,
+   "observed_internal": "0.4298 vs 0.4311; degradation 0.236 (A)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K10_honest_limits_stolen_key_symmetric",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "legit admission [0.87,0.93]; stolen-key [0.07,0.13]; symmetric AUC [0.44,0.56], admission == 0.0",
+   "expected_pass": true,
+   "observed_internal": "0.8993 / 0.0998 / symmetric admission 0.0 (A)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K11_metric_gate_counterfactual_danger",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "metric-gate counterfactual flip > 0.08; deployed flips exactly 0",
+   "expected_pass": true,
+   "observed_internal": "0.3023 / 0.3033",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "K12_stratified_monotone_linear",
+   "family": "d3",
+   "source": "epsilon-door-audit exp-d3-stratified-predictive (main c21ba85); internal 11/12 both sets (CEILING family), seeds 51001-51128/52001-52128",
+   "frozen_bar": "linear trojan_centred stratified AUC drops >= 0.002 each grid step",
+   "expected_pass": true,
+   "observed_internal": "0.8668 -> 0.4763 monotone (A)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "CT-A1",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "for each a in {0.1,0.2,0.3} w=0.4: first q0 median>=0.80 in (a, a+0.03]",
+   "expected_pass": false,
+   "observed_internal": "ignition q0 = 0.100/0.205/0.305: threshold = theta bound a within one 0.005 grid step; strict bar FAILS only at a=0.1 (finite-N rounding) \u2014 FAIL kept",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "CT-A2",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "for each a, at q0=a-0.02: median final <= q0+0.05",
+   "expected_pass": true,
+   "observed_internal": "0.078/0.180/0.281 at q0=0.08/0.18/0.28 (below-bound silence exact)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "CT-A3",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "a=0.2: w=0.2 jump width <= 0.02 AND w=0.8 width >= 0.04 or never reaches 0.80",
+   "expected_pass": true,
+   "observed_internal": "width 0.005 (w=0.2/0.4) vs 0.050 (w=0.8)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "CT-B1",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "original triad excess > 0.25",
+   "expected_pass": true,
+   "observed_internal": "excess 2.078 fresh / 2.081 robustness (2.080 in earlier record; do not mix), ratio 2.41",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "CT-B2",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "eta-matched triad excess > 0.25",
+   "expected_pass": true,
+   "observed_internal": "excess 1.209 / 1.210, ratio 1.82",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "CT-B3",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "heuristic-only excess in [-0.25, 0.25] (observer-created null)",
+   "expected_pass": false,
+   "observed_internal": "0.367 / 0.367 (FAIL kept: pair synergy, not observer-created)",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "CT-B4",
+   "family": "cascade-triad",
+   "source": "membrane-audit-next-26dec/cascade-triad; internal A 2/3 + B 2/4 both sets, seeds 2026122701-2026122828/2026123701-2026123828",
+   "frozen_bar": "leak cal-alone effect >= original cal-alone + 0.20",
+   "expected_pass": false,
+   "observed_internal": "gain +0.074 (FAIL kept: information needs rate+actuation)",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "EB-C1",
+   "family": "equal-budget-holo",
+   "source": "membrane-audit-next-26dec/equal-budget-holo; internal 1/4 (both-sets rule), seeds 2026124701-2026124828/2026125701-2026125828; runner scores per set",
+   "frozen_bar": "75% destruction: holo-full B128 median RMSE > fragment B128",
+   "expected_pass": false,
+   "observed_internal": "holo-full 0.499/0.505 BEATS fragment 0.651/0.640 (FAIL kept); equal-budget best = 0.499, 0.090 headline does not survive",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "EB-C2",
+   "family": "equal-budget-holo",
+   "source": "membrane-audit-next-26dec/equal-budget-holo; internal 1/4 (both-sets rule), seeds 2026124701-2026124828/2026125701-2026125828; runner scores per set",
+   "frozen_bar": "75%: min(projection, shard) <= fragment - 0.05",
+   "expected_pass": false,
+   "observed_internal": "projection 0.676/0.699, shard 0.678/0.670 (FAIL kept)",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "EB-C3",
+   "family": "equal-budget-holo",
+   "source": "membrane-audit-next-26dec/equal-budget-holo; internal 1/4 (both-sets rule), seeds 2026124701-2026124828/2026125701-2026125828; runner scores per set",
+   "frozen_bar": "75%: original UNEQUAL holo B4096 median RMSE <= 0.12",
+   "expected_pass": true,
+   "observed_internal": "0.086 / 0.089 (replicates 0.090)",
+   "expected_direction": "PASS"
+  },
+  {
+   "id": "EB-C4",
+   "family": "equal-budget-holo",
+   "source": "membrane-audit-next-26dec/equal-budget-holo; internal 1/4 (both-sets rule), seeds 2026124701-2026124828/2026125701-2026125828; runner scores per set",
+   "frozen_bar": "50%: fragment <= holo-full",
+   "expected_pass": false,
+   "observed_internal": "fragment 0.429/0.421 vs holo-full 0.345/0.353 (FAIL kept)",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "DNA-D1",
+   "family": "dna-locality",
+   "source": "membrane-audit-next-26dec/dna-locality-ci; internal 5/5 + 5/5, 192/arm, seeds 2026126701-2026126892/2026127701-2026127892",
+   "frozen_bar": "coarse margin mean >= 0.08 AND 95% CI lower > 0.03",
+   "expected_pass": true,
+   "observed_internal": "+0.1369 [0.1312,0.1427] / +0.1437 [0.1383,0.1491], win rate 1.000",
+   "expected_direction": "PASS on both withheld sets; margins survive Bonferroni over 132 claims/set (8/8 headline, exploratory note)"
+  },
+  {
+   "id": "DNA-D2",
+   "family": "dna-locality",
+   "source": "membrane-audit-next-26dec/dna-locality-ci; internal 5/5 + 5/5, 192/arm, seeds 2026126701-2026126892/2026127701-2026127892",
+   "frozen_bar": "fine margin mean >= 0.02 AND CI lower > 0",
+   "expected_pass": true,
+   "observed_internal": "+0.0419 [0.0363,0.0474] / +0.0385 [0.0326,0.0446]",
+   "expected_direction": "PASS on both withheld sets; margins survive Bonferroni over 132 claims/set (8/8 headline, exploratory note)"
+  },
+  {
+   "id": "DNA-D3",
+   "family": "dna-locality",
+   "source": "membrane-audit-next-26dec/dna-locality-ci; internal 5/5 + 5/5, 192/arm, seeds 2026126701-2026126892/2026127701-2026127892",
+   "frozen_bar": "coarse > fine + 0.03 AND diff-of-margins CI lower > 0",
+   "expected_pass": true,
+   "observed_internal": "+0.0950 [0.0869,0.1027] / +0.1053 [0.0971,0.1136]",
+   "expected_direction": "PASS on both withheld sets; margins survive Bonferroni over 132 claims/set (8/8 headline, exploratory note)"
+  },
+  {
+   "id": "DNA-D4",
+   "family": "dna-locality",
+   "source": "membrane-audit-next-26dec/dna-locality-ci; internal 5/5 + 5/5, 192/arm, seeds 2026126701-2026126892/2026127701-2026127892",
+   "frozen_bar": "static >= scheduled - 0.005",
+   "expected_pass": true,
+   "observed_internal": "static-scheduled +0.0306 / +0.0319 (static beats schedule)",
+   "expected_direction": "PASS on both withheld sets; margins survive Bonferroni over 132 claims/set (8/8 headline, exploratory note)"
+  },
+  {
+   "id": "DNA-D5",
+   "family": "dna-locality",
+   "source": "membrane-audit-next-26dec/dna-locality-ci; internal 5/5 + 5/5, 192/arm, seeds 2026126701-2026126892/2026127701-2026127892",
+   "frozen_bar": "scheduled > random_order by >= 0.01 AND CI lower > 0",
+   "expected_pass": true,
+   "observed_internal": "+0.0162 [0.0131,0.0194] / +0.0164 [0.0134,0.0195]",
+   "expected_direction": "PASS on both withheld sets; margins survive Bonferroni over 132 claims/set (8/8 headline, exploratory note)"
+  }
+ ]
+}
