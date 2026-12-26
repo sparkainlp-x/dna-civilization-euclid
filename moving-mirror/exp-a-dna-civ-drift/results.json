@@ -1,0 +1,257 @@
+{
+  "experiment": "exp-a-dna-civ-drift",
+  "limits": "classical toy simulation only; metaphors only; no nature/quantum/brain/consciousness/genetics claim; zero external replication; local only",
+  "params": {
+    "K": 6,
+    "d": 8,
+    "N": 64,
+    "T": 200,
+    "alpha": 0.2,
+    "beta": 0.05,
+    "mut_sd": 0.05,
+    "init_sd": 0.3,
+    "drift_sd": 0.02,
+    "report_sd": 0.02,
+    "lag": 3,
+    "gamma": 0.2,
+    "G_cal": 5.0,
+    "G_wrong": 10.0,
+    "clip": 0.25
+  },
+  "sets": {
+    "primary": {
+      "seeds": [
+        41001,
+        41128
+      ],
+      "n_seeds": 128,
+      "arms": {
+        "static": {
+          "mse": 0.056937377990476226,
+          "mse_sd": 0.011194908537362748,
+          "diversity_ratio": 0.9642432836229513,
+          "diversity_ratio_sd": 0.0377995446521679,
+          "assignment": 1.0,
+          "assignment_sd": 0.0
+        },
+        "tracked": {
+          "mse": 0.016112206715925077,
+          "mse_sd": 0.0020098239825588806,
+          "diversity_ratio": 0.9933848435325352,
+          "diversity_ratio_sd": 0.01810687040910033,
+          "assignment": 1.0,
+          "assignment_sd": 0.0,
+          "clip_frac": 0.30605534511784505
+        },
+        "oracle": {
+          "mse": 0.006527104721665901,
+          "mse_sd": 0.00023615802404073095,
+          "diversity_ratio": 0.9986183552530029,
+          "diversity_ratio_sd": 0.004651880181542967,
+          "assignment": 1.0,
+          "assignment_sd": 0.0
+        },
+        "single": {
+          "mse": 0.5735078320389948,
+          "mse_sd": 0.11927286940943738,
+          "diversity_ratio": 0.19983271260429306,
+          "diversity_ratio_sd": 0.00167208322910676,
+          "assignment": 0.43581136067708337,
+          "assignment_sd": 0.19934273864829652
+        },
+        "danger": {
+          "mse": 0.018324609424542157,
+          "mse_sd": 0.0026626673763348267,
+          "diversity_ratio": 0.9940536532246459,
+          "diversity_ratio_sd": 0.020007498033533924,
+          "assignment": 1.0,
+          "assignment_sd": 0.0,
+          "clip_frac": 0.7387761074284511
+        },
+        "static0": {
+          "mse": 0.005735995640012787,
+          "mse_sd": 0.00014292546718354838,
+          "diversity_ratio": 0.9998329989251393,
+          "diversity_ratio_sd": 0.0014755271330806913,
+          "assignment": 1.0,
+          "assignment_sd": 0.0
+        },
+        "tracked0": {
+          "mse": 0.010661683358647134,
+          "mse_sd": 0.0006314678638772647,
+          "diversity_ratio": 1.0018920112234615,
+          "diversity_ratio_sd": 0.012819966089250621,
+          "assignment": 1.0,
+          "assignment_sd": 0.0,
+          "clip_frac": 0.30626413878367
+        }
+      },
+      "claims": {
+        "C1_tracked_beats_static": {
+          "value": 0.2829811853756266,
+          "bar": "<= 0.35",
+          "pass": true
+        },
+        "C2_tracked_near_oracle": {
+          "value": 2.468507462802403,
+          "bar": "<= 2.00",
+          "pass": false
+        },
+        "C3_drift_bites_static": {
+          "value": 8.723221155235915,
+          "bar": ">= 3.00",
+          "pass": true
+        },
+        "C4_no_harm_no_drift": {
+          "value": 1.858732821251476,
+          "bar": "<= 1.35",
+          "pass": false
+        },
+        "C5_tracked_diversity": {
+          "value": 0.9933848435325352,
+          "bar": ">= 0.70",
+          "pass": true
+        },
+        "C6_single_diversity_collapse": {
+          "value": 0.19983271260429306,
+          "bar": "<= 0.40",
+          "pass": true
+        },
+        "C7_tracked_assignment": {
+          "value": 1.0,
+          "bar": ">= 0.90",
+          "pass": true
+        },
+        "C8_single_assignment_damage": {
+          "value": 0.5641886393229166,
+          "bar": ">= 0.15",
+          "pass": true
+        },
+        "C9_wrong_calibration_hurts": {
+          "value": 1.1373122097813189,
+          "bar": ">= 1.20",
+          "pass": false
+        }
+      },
+      "score": 6,
+      "n_claims": 9
+    },
+    "robustness": {
+      "seeds": [
+        42001,
+        42128
+      ],
+      "n_seeds": 128,
+      "arms": {
+        "static": {
+          "mse": 0.056504085092375006,
+          "mse_sd": 0.01056598858951813,
+          "diversity_ratio": 0.9654234226259644,
+          "diversity_ratio_sd": 0.03107343153750043,
+          "assignment": 1.0,
+          "assignment_sd": 0.0
+        },
+        "tracked": {
+          "mse": 0.016064718628859012,
+          "mse_sd": 0.0018614947614539023,
+          "diversity_ratio": 0.9957728910120802,
+          "diversity_ratio_sd": 0.01691504920232304,
+          "assignment": 1.0,
+          "assignment_sd": 0.0,
+          "clip_frac": 0.3053459398674242
+        },
+        "oracle": {
+          "mse": 0.00651830837998669,
+          "mse_sd": 0.00021943721171874676,
+          "diversity_ratio": 0.9987689313491053,
+          "diversity_ratio_sd": 0.004362931742236756,
+          "assignment": 1.0,
+          "assignment_sd": 0.0
+        },
+        "single": {
+          "mse": 0.5873997902888257,
+          "mse_sd": 0.12912650735837425,
+          "diversity_ratio": 0.20005947094380538,
+          "diversity_ratio_sd": 0.0015026785709792536,
+          "assignment": 0.40417480468750006,
+          "assignment_sd": 0.18377064525929235
+        },
+        "danger": {
+          "mse": 0.01851604292623789,
+          "mse_sd": 0.0024209411067238804,
+          "diversity_ratio": 0.997678832084312,
+          "diversity_ratio_sd": 0.017812736805820382,
+          "assignment": 1.0,
+          "assignment_sd": 0.0,
+          "clip_frac": 0.7388550215698653
+        },
+        "static0": {
+          "mse": 0.005700140274092577,
+          "mse_sd": 0.00013341581364962116,
+          "diversity_ratio": 1.0000947288234503,
+          "diversity_ratio_sd": 0.0014571377947565926,
+          "assignment": 1.0,
+          "assignment_sd": 0.0
+        },
+        "tracked0": {
+          "mse": 0.010716235273403065,
+          "mse_sd": 0.000616251290569117,
+          "diversity_ratio": 1.003756277454952,
+          "diversity_ratio_sd": 0.011013817089584986,
+          "assignment": 1.0,
+          "assignment_sd": 0.0,
+          "clip_frac": 0.30548732770412457
+        }
+      },
+      "claims": {
+        "C1_tracked_beats_static": {
+          "value": 0.2843107467822159,
+          "bar": "<= 0.35",
+          "pass": true
+        },
+        "C2_tracked_near_oracle": {
+          "value": 2.4645533307664427,
+          "bar": "<= 2.00",
+          "pass": false
+        },
+        "C3_drift_bites_static": {
+          "value": 8.66851977513994,
+          "bar": ">= 3.00",
+          "pass": true
+        },
+        "C4_no_harm_no_drift": {
+          "value": 1.8799950103173586,
+          "bar": "<= 1.35",
+          "pass": false
+        },
+        "C5_tracked_diversity": {
+          "value": 0.9957728910120802,
+          "bar": ">= 0.70",
+          "pass": true
+        },
+        "C6_single_diversity_collapse": {
+          "value": 0.20005947094380538,
+          "bar": "<= 0.40",
+          "pass": true
+        },
+        "C7_tracked_assignment": {
+          "value": 1.0,
+          "bar": ">= 0.90",
+          "pass": true
+        },
+        "C8_single_assignment_damage": {
+          "value": 0.5958251953125,
+          "bar": ">= 0.15",
+          "pass": true
+        },
+        "C9_wrong_calibration_hurts": {
+          "value": 1.152590552876243,
+          "bar": ">= 1.20",
+          "pass": false
+        }
+      },
+      "score": 6,
+      "n_claims": 9
+    }
+  }
+}
