@@ -1,0 +1,18 @@
+{
+  "A": {
+    "h3_equal_storage_4x_corr_holographic_keep25pct": 1.0,
+    "h3_equal_storage_4x_corr_localized_replication": 0.807768213094875,
+    "h3_localized_coord_survival_frac": 0.6015625,
+    "h5_diversity_single_attractor_alpha08": 0.005086665249979113,
+    "h5_diversity_alpha0": 3.784187481727676,
+    "h5_single_attractor_ratio": 0.001344189545190501
+  },
+  "B": {
+    "h3_equal_storage_4x_corr_holographic_keep25pct": 1.0,
+    "h3_equal_storage_4x_corr_localized_replication": 0.806046696852758,
+    "h3_localized_coord_survival_frac": 0.6171875,
+    "h5_diversity_single_attractor_alpha08": 0.005326573636236973,
+    "h5_diversity_alpha0": 4.262601462745186,
+    "h5_single_attractor_ratio": 0.001249606298592731
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "A": {
+    "H1": {
+      "mse": {
+        "0.0": 0.2494515587959676,
+        "0.2": 0.2002161525317284,
+        "1.0": 1.0123055532154368
+      },
+      "pass": true
+    },
+    "H2": {
+      "false_proj_q010": 0.0006,
+      "detect_q010": 0.9997,
+      "detect_q030": 0.0004,
+      "pass": true
+    },
+    "H3": {
+      "stored_scalars_each_arm": 512,
+      "loss_frac_each_arm": 0.75,
+      "corr_holographic_equal_budget": 1.0,
+      "corr_localized_replication_equal_budget": 0.809175084859039,
+      "localized_coord_survival_frac": 0.640625,
+      "pass": true
+    },
+    "H4": {
+      "var_mutation_only": 0.5833722995577042,
+      "var_gated_euclid": 0.025701842211392906,
+      "mse_mutation_only": 0.5932606831886836,
+      "mse_gated_euclid": 0.026130623530907,
+      "pass": true
+    },
+    "H5": {
+      "diversity_alpha0": 3.6923954818322167,
+      "diversity_plural_anchors_alpha08": 3.6596206590901583,
+      "diversity_single_attractor_alpha08": 0.0051556359568751655,
+      "ratio_plural": 0.9911236965532753,
+      "ratio_single": 0.0013962848731243894,
+      "pass": true
+    },
+    "H6": {
+      "hamming_no_repair": 0.47359375,
+      "hamming_majority_repair": 0.012421875,
+      "pass": true
+    },
+    "H7": {
+      "norm_auc": 0.47959325,
+      "concentration_auc": 1.0,
+      "pass": true
+    },
+    "H8": {
+      "M": 4096,
+      "readonly_diff": 0.0,
+      "ungated_ms": 0.0004901026900488996,
+      "gated_ms": 2.0336914062499996e-05,
+      "ratio_gated_ungated": 0.04149521003541298,
+      "pass": true
+    },
+    "H9": {
+      "mse100_norepair": 0.03965279231609385,
+      "mse2000_norepair": 0.7909719307235648,
+      "mse100_repair": 0.0017316297887631227,
+      "mse2000_repair": 0.0016916911617264581,
+      "cost100": 0.35706163633374594,
+      "cost2000": 7.306282636844246,
+      "pass": true
+    },
+    "H10": {
+      "forged_accepted": false,
+      "diff_after_forged": 0.0,
+      "authorized_accepted": true,
+      "ledger": 0.28284271247461906,
+      "pass": true
+    },
+    "score": 10
+  },
+  "B": {
+    "H1": {
+      "mse": {
+        "0.0": 0.2522277712563237,
+        "0.2": 0.2013873554150846,
+        "1.0": 1.0080620302187153
+      },
+      "pass": true
+    },
+    "H2": {
+      "false_proj_q010": 0.001,
+      "detect_q010": 0.99985,
+      "detect_q030": 0.00025,
+      "pass": true
+    },
+    "H3": {
+      "stored_scalars_each_arm": 512,
+      "loss_frac_each_arm": 0.75,
+      "corr_holographic_equal_budget": 0.9999999999999996,
+      "corr_localized_replication_equal_budget": 0.8709011609544393,
+      "localized_coord_survival_frac": 0.75,
+      "pass": true
+    },
+    "H4": {
+      "var_mutation_only": 0.575040743016533,
+      "var_gated_euclid": 0.025698644597790206,
+      "mse_mutation_only": 0.5853082182511009,
+      "mse_gated_euclid": 0.026131794839294467,
+      "pass": true
+    },
+    "H5": {
+      "diversity_alpha0": 3.9363360481423064,
+      "diversity_plural_anchors_alpha08": 3.916899919337726,
+      "diversity_single_attractor_alpha08": 0.005414026036333276,
+      "ratio_plural": 0.9950623807096568,
+      "ratio_single": 0.001375397316214489,
+      "pass": true
+    },
+    "H6": {
+      "hamming_no_repair": 0.47125,
+      "hamming_majority_repair": 0.012578125,
+      "pass": true
+    },
+    "H7": {
+      "norm_auc": 0.46929325,
+      "concentration_auc": 1.0,
+      "pass": true
+    },
+    "H8": {
+      "M": 4096,
+      "readonly_diff": 0.0,
+      "ungated_ms": 0.0004910410134196767,
+      "gated_ms": 2.6318359374999995e-05,
+      "ratio_gated_ungated": 0.0535970696046657,
+      "pass": true
+    },
+    "H9": {
+      "mse100_norepair": 0.03918580100846018,
+      "mse2000_norepair": 0.820257055368574,
+      "mse100_repair": 0.001651834111015331,
+      "mse2000_repair": 0.001716732974004993,
+      "cost100": 0.3586192094106435,
+      "cost2000": 7.322259055009998,
+      "pass": true
+    },
+    "H10": {
+      "forged_accepted": false,
+      "diff_after_forged": 0.0,
+      "authorized_accepted": true,
+      "ledger": 0.28284271247461906,
+      "pass": true
+    },
+    "score": 10
+  },
+  "limits": "classical toy only; no DNA/genetics/consciousness/qualia/physics/eternity claim; zero external replication; V1 8/10, V2 A10/B9 FAILs kept"
+}

@@ -1,0 +1,137 @@
+{
+  "A": {
+    "H1": {
+      "mse": {
+        "0.0": 0.24997783942489146,
+        "0.2": 0.19874536133517032,
+        "1.0": 0.9971513854367666
+      },
+      "pass": true
+    },
+    "H2": {
+      "false_proj_q010": 0.00085,
+      "detect_q010": 0.99945,
+      "detect_q030": 0.0006,
+      "pass": true
+    },
+    "H3": {
+      "corr_holographic_25pct": 0.3403323816274828,
+      "corr_localized_25pct": 0.5151440810932245,
+      "pass": false
+    },
+    "H4": {
+      "var_mutation_only": 0.590346670747439,
+      "var_gated_euclid": 0.025370723863374106,
+      "mse_mutation_only": 0.5994363445403529,
+      "mse_gated_euclid": 0.0258413379277442,
+      "pass": true
+    },
+    "H5": {
+      "diversity_alpha0": 3.784187481727676,
+      "diversity_alpha08": 3.743107457772483,
+      "ratio": 0.9891442947386851,
+      "pass": false
+    },
+    "H6": {
+      "hamming_no_repair": 0.476796875,
+      "hamming_majority_repair": 0.011015625,
+      "pass": true
+    },
+    "H7": {
+      "norm_auc": 0.46638071875,
+      "concentration_auc": 1.0,
+      "pass": true
+    },
+    "H8": {
+      "readonly_diff": 0.0,
+      "ungated_ms": 0.00048109590558929877,
+      "gated_ms": 3.828124999999999e-05,
+      "pass": true
+    },
+    "H9": {
+      "mse100_norepair": 0.040673620933823776,
+      "mse2000_norepair": 0.8347061257270028,
+      "mse100_repair": 0.0016535475508645194,
+      "mse2000_repair": 0.001752503391138002,
+      "cost100": 0.355761363399192,
+      "cost2000": 7.304103517887545,
+      "pass": true
+    },
+    "H10": {
+      "forged_accepted": false,
+      "diff_after_forged": 0.0,
+      "authorized_accepted": true,
+      "ledger": 0.28284271247461906,
+      "pass": true
+    },
+    "score": 8
+  },
+  "B": {
+    "H1": {
+      "mse": {
+        "0.0": 0.2489837838301768,
+        "0.2": 0.20166764627247155,
+        "1.0": 1.0012068274485144
+      },
+      "pass": true
+    },
+    "H2": {
+      "false_proj_q010": 0.00105,
+      "detect_q010": 0.9997,
+      "detect_q030": 0.00015,
+      "pass": true
+    },
+    "H3": {
+      "corr_holographic_25pct": 0.2928451716881863,
+      "corr_localized_25pct": 0.5864084166815768,
+      "pass": false
+    },
+    "H4": {
+      "var_mutation_only": 0.5820180150581717,
+      "var_gated_euclid": 0.025689433045560005,
+      "mse_mutation_only": 0.5904706840122204,
+      "mse_gated_euclid": 0.0261461497808643,
+      "pass": true
+    },
+    "H5": {
+      "diversity_alpha0": 4.262601462745186,
+      "diversity_alpha08": 4.217693332523551,
+      "ratio": 0.9894646190561962,
+      "pass": false
+    },
+    "H6": {
+      "hamming_no_repair": 0.47765625,
+      "hamming_majority_repair": 0.011484375,
+      "pass": true
+    },
+    "H7": {
+      "norm_auc": 0.47188584375,
+      "concentration_auc": 1.0,
+      "pass": true
+    },
+    "H8": {
+      "readonly_diff": 0.0,
+      "ungated_ms": 0.0005310776223385372,
+      "gated_ms": 1.9140624999999996e-05,
+      "pass": true
+    },
+    "H9": {
+      "mse100_norepair": 0.039749111010781796,
+      "mse2000_norepair": 0.803121049171716,
+      "mse100_repair": 0.001657985933995679,
+      "mse2000_repair": 0.001711952096616549,
+      "cost100": 0.3540901071878133,
+      "cost2000": 7.316113104061276,
+      "pass": true
+    },
+    "H10": {
+      "forged_accepted": false,
+      "diff_after_forged": 0.0,
+      "authorized_accepted": true,
+      "ledger": 0.28284271247461906,
+      "pass": true
+    },
+    "score": 8
+  },
+  "limits": "classical toy only; no DNA/genetics/consciousness/qualia/physics/eternity claim; zero external replication"
+}

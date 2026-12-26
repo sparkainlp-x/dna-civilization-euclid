@@ -1,0 +1,147 @@
+{
+  "A": {
+    "H1": {
+      "mse": {
+        "0.0": 0.25044764066796404,
+        "0.2": 0.20207880076529394,
+        "1.0": 1.0164346385726792
+      },
+      "pass": true
+    },
+    "H2": {
+      "false_proj_q010": 0.00065,
+      "detect_q010": 0.9997,
+      "detect_q030": 0.0004,
+      "pass": true
+    },
+    "H3": {
+      "stored_scalars_each_arm": 512,
+      "loss_frac_each_arm": 0.75,
+      "corr_holographic_equal_budget": 1.0,
+      "corr_localized_replication_equal_budget": 0.8346665512930673,
+      "localized_coord_survival_frac": 0.6875,
+      "pass": true
+    },
+    "H4": {
+      "var_mutation_only": 0.580179641398097,
+      "var_gated_euclid": 0.025912548438131722,
+      "mse_mutation_only": 0.5879048339469044,
+      "mse_gated_euclid": 0.02630631812260601,
+      "pass": true
+    },
+    "H5": {
+      "diversity_alpha0": 3.87439734032642,
+      "diversity_plural_anchors_alpha08": 3.8770584822551855,
+      "diversity_single_attractor_alpha08": 0.005432344855660355,
+      "ratio_plural": 1.000686853127083,
+      "ratio_single": 0.0014021135104337742,
+      "pass": true
+    },
+    "H6": {
+      "hamming_no_repair": 0.4798828125,
+      "hamming_majority_repair": 0.0129296875,
+      "pass": true
+    },
+    "H7": {
+      "norm_auc": 0.4727198125,
+      "concentration_auc": 1.0,
+      "pass": true
+    },
+    "H8": {
+      "readonly_diff": 0.0,
+      "ungated_ms": 0.0004803977440265075,
+      "gated_ms": 9.570312499999998e-06,
+      "pass": true
+    },
+    "H9": {
+      "mse100_norepair": 0.03866650040093779,
+      "mse2000_norepair": 0.8114758841366794,
+      "mse100_repair": 0.001712887068939316,
+      "mse2000_repair": 0.001699900100405521,
+      "cost100": 0.3577977454541554,
+      "cost2000": 7.312395231426263,
+      "pass": true
+    },
+    "H10": {
+      "forged_accepted": false,
+      "diff_after_forged": 0.0,
+      "authorized_accepted": true,
+      "ledger": 0.28284271247461906,
+      "pass": true
+    },
+    "score": 10
+  },
+  "B": {
+    "H1": {
+      "mse": {
+        "0.0": 0.24777001226659032,
+        "0.2": 0.1982196278929204,
+        "1.0": 1.012873595270468
+      },
+      "pass": true
+    },
+    "H2": {
+      "false_proj_q010": 0.0007,
+      "detect_q010": 0.99965,
+      "detect_q030": 0.0004,
+      "pass": true
+    },
+    "H3": {
+      "stored_scalars_each_arm": 512,
+      "loss_frac_each_arm": 0.75,
+      "corr_holographic_equal_budget": 1.0,
+      "corr_localized_replication_equal_budget": 0.7916150070538875,
+      "localized_coord_survival_frac": 0.671875,
+      "pass": true
+    },
+    "H4": {
+      "var_mutation_only": 0.5992107742387586,
+      "var_gated_euclid": 0.02594623324855942,
+      "mse_mutation_only": 0.6112782962799078,
+      "mse_gated_euclid": 0.026329068001869578,
+      "pass": true
+    },
+    "H5": {
+      "diversity_alpha0": 3.7166156189509914,
+      "diversity_plural_anchors_alpha08": 3.6534338646183793,
+      "diversity_single_attractor_alpha08": 0.004692476465399295,
+      "ratio_plural": 0.9830001913540779,
+      "ratio_single": 0.0012625670627525744,
+      "pass": true
+    },
+    "H6": {
+      "hamming_no_repair": 0.47828125,
+      "hamming_majority_repair": 0.0117578125,
+      "pass": true
+    },
+    "H7": {
+      "norm_auc": 0.47247965625,
+      "concentration_auc": 1.0,
+      "pass": true
+    },
+    "H8": {
+      "readonly_diff": 0.0,
+      "ungated_ms": 0.0004733736076405241,
+      "gated_ms": 4.785156249999999e-05,
+      "pass": false
+    },
+    "H9": {
+      "mse100_norepair": 0.040903578207463986,
+      "mse2000_norepair": 0.7963503667449645,
+      "mse100_repair": 0.001701772560170871,
+      "mse2000_repair": 0.0017682684321892036,
+      "cost100": 0.3552178116585747,
+      "cost2000": 7.313953313818548,
+      "pass": true
+    },
+    "H10": {
+      "forged_accepted": false,
+      "diff_after_forged": 0.0,
+      "authorized_accepted": true,
+      "ledger": 0.28284271247461906,
+      "pass": true
+    },
+    "score": 9
+  },
+  "limits": "classical toy only; no DNA/genetics/consciousness/qualia/physics/eternity claim; zero external replication; V1 8/10 H3/H5 FAILs kept"
+}
