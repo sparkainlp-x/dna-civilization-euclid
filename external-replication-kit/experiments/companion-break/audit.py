@@ -80,8 +80,13 @@ def triad_family(seeds):
             if c == "triad":
                 trajs.append(traj)
     perm = np.random.default_rng(seeds[0] + 777).permutation(len(seeds))
-    if np.any(perm == np.arange(len(seeds))):  # derange fixed points
-        perm = np.roll(perm, 1)
+    fixed = np.where(perm == np.arange(len(seeds)))[0]
+    if len(fixed) == 1:  # swap the lone fixed point with its neighbour
+        j = (fixed[0] + 1) % len(seeds)
+        perm[fixed[0]], perm[j] = perm[j], perm[fixed[0]]
+    elif len(fixed) > 1:  # rotate fixed points among themselves
+        perm[fixed] = np.roll(perm[fixed], 1)
+    assert not np.any(perm == np.arange(len(seeds))), "pairing not deranged"
     for i, s in enumerate(seeds):
         rng_h = np.random.default_rng(s + 555)
         healthy = np.array([0.5, 0.0, 0.5]) if rng_h.random() < 0.5 \

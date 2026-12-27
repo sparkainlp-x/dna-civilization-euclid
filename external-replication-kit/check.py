@@ -57,7 +57,47 @@ def main():
         assert r.returncode == 0, r.stdout + r.stderr
         assert os.path.exists(out2)
         print("happy path PASS: intact dummy verified and ran")
-    print("check.py: ALL PASS (happy + fail-loud)")
+    # Claims schema: 63 pinned, unique ids, known families, frozen bars.
+    doc = json.load(open(os.path.join(KIT, "claims.json")))
+    claims = doc["claims"]
+    assert doc["n_claims_per_set"] == len(claims) == 63, len(claims)
+    ids = [c["id"] for c in claims]
+    assert len(set(ids)) == 63, "duplicate claim ids"
+    known = {"a3", "e3", "b3", "d3", "cascade-triad",
+             "equal-budget-holo", "dna-locality"}
+    for c in claims:
+        assert c["family"] in known, c
+        assert isinstance(c["expected_pass"], bool), c
+        assert c["frozen_bar"] and c["source"] and c["observed_internal"], c
+    print("claims schema PASS (63 pinned, unique, frozen bars present)")
+    # Manifest integrity: every listed kit file matches its SHA-256.
+    man = os.path.join(KIT, "MANIFEST.sha256")
+    n = 0
+    for line in open(man):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        digest, rel = line.split(None, 1)
+        actual = hashlib.sha256(
+            open(os.path.join(KIT, rel.strip()), "rb").read()).hexdigest()
+        assert actual == digest, f"manifest drift: {rel}"
+        n += 1
+    assert n >= 20, n
+    print(f"manifest integrity PASS ({n} files)")
+    # Deterministic rerun identity: same dummy seeds, same claim values.
+    with tempfile.TemporaryDirectory() as td:
+        outs = []
+        for i in (1, 2):
+            out = os.path.join(td, f"rerun{i}.json")
+            r = run(["--seeds", intact, "--expect-sha256", expect,
+                     "--families", "companion-break", "--out", out], td)
+            assert r.returncode == 0, r.stdout + r.stderr
+            rep = json.load(open(out))
+            outs.append({sn: rep["sets"][sn]["companion-break"]["claims"]
+                         for sn in rep["sets"]})
+        assert outs[0] == outs[1], "deterministic rerun mismatch"
+    print("deterministic rerun PASS (identical claim values, dummy seeds)")
+    print("check.py: ALL PASS (fail-loud + happy + claims + manifest + rerun)")
 
 
 if __name__ == "__main__":

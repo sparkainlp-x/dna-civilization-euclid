@@ -131,6 +131,16 @@ def run_family(fam, seeds, dna_seeds):
                 for k, v in zip(keys, ordered)} | \
                {"_extra": {"value": {"triad": t, "budget": b},
                            "note": "CB-R3 cross-run shuffle expected FAIL kept: c target is common truth, pairing shuffle does not collapse excess; alignment shuffle does"}}
+    if fam == "r3-seed-specific":
+        m = load("r3", "experiments/r3-seed-specific/audit.py"); r = m.run_set(seeds)
+        ss, ct = r["seed_specific"], r["common_truth_control"]
+        vals = {"R3S-S1": ss["excess_unshuffled"], "R3S-S2": ss["excess_alignment_shuffled"],
+                "R3S-S3": ss["excess_cross_run_shuffled"], "R3S-S4": ss["excess_label_shuffled"],
+                "R3S-S5": ct["excess_cross_run_shuffled"]}
+        return {f"R3S-{k.split('_')[0]}": {"pass": bool(v), "value": vals[f"R3S-{k.split('_')[0]}"]}
+                for k, v in r["claims"].items()} | \
+               {"_extra": {"value": {"seed_specific": ss, "common_truth_control": ct},
+                           "note": "new version; companion-break CB-R3 FAIL kept; not in 63 pinned claims"}}
     if fam == "dna-locality":
         m = load("dna", "experiments/dna-locality/audit.py"); r = m.evaluate(dna_seeds)
         keys = {"D1": "coarse", "D2": "fine", "D3": "diff_of_margins", "D4": "static_minus_sched", "D5": "sched_minus_random"}
@@ -165,6 +175,20 @@ def main():
               "refusing to compute any metric", file=sys.stderr)
         sys.exit(2)
     seeds = json.loads(seed_bytes)
+    # Seed-file integrity BEFORE any metric: schema, uniqueness, disjoint sets.
+    try:
+        groups = [seeds["sets"]["set1"], seeds["sets"]["set2"],
+                  seeds["dna_sets"]["set1"], seeds["dna_sets"]["set2"]]
+    except Exception:
+        print("SEED SCHEMA ERROR: need sets.set1/set2 and dna_sets.set1/set2",
+              file=sys.stderr); sys.exit(2)
+    for g in groups:
+        if not g or not all(isinstance(v, int) for v in g) or len(set(g)) != len(g):
+            print("SEED SCHEMA ERROR: each set must be non-empty unique ints",
+                  file=sys.stderr); sys.exit(2)
+    if set(groups[0]) & set(groups[1]) or set(groups[2]) & set(groups[3]):
+        print("SEED OVERLAP ERROR: set1/set2 must be disjoint (seed sensitivity)",
+              file=sys.stderr); sys.exit(2)
     claims = {c["id"]: c for c in json.load(open(os.path.join(HERE, "claims.json")))["claims"]}
     report = {"label": "replication run (label INTERNAL DRY-RUN yourself if seeds are dummy/internal)",
               "seeds_sha256": hashlib.sha256(seed_bytes).hexdigest(),

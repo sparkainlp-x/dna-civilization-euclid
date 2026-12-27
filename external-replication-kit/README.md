@@ -50,36 +50,49 @@ the correction holding, not a bug.
 
 Three reviewer-requested falsification checks, preregistered in
 `experiments/companion-break/prereg.md`, results in its `results.md`
-(7/8 per set, one FAIL kept). Role-shuffle first:
+(7/8 per set, one FAIL kept):
 
-1. **Role-shuffled triad, matched eta=0.05.** Unshuffled excess 1.210/1.209.
-   Alignment shuffle (observer target coordinate-permuted, marginals/eta/
-   budget identical) collapses it to −0.756/−0.755. Cross-run shuffle
-   (healer target from another run) does **not** collapse it (1.211/1.211,
-   FAIL kept): the corrected reading estimates a common truth, so pairing
-   carries no seed-specific information. The surplus is structural coupling
-   to aligned information, not generic pooling.
-2. **Budget-swap, strictly clamped.** Exact stored-scalar counts asserted,
-   not averaged: holo B=4096 → 0.087/0.088, holo B=128 → 0.502/0.497,
-   fragment B=4096 → 0.088/0.088. Budget, not arm identity, drives the flip.
-3. **Hash-mismatch.** `--expect-sha256 <commitment>` verifies the seeds
+1. **Role shuffle, matched eta=0.05.** Alignment shuffle collapses the
+   triad surplus 1.210 → −0.756; cross-run shuffle does not (1.211,
+   FAIL kept) because the corrected reading estimates a common truth,
+   so pairing carries no seed-specific information. Surplus =
+   structural coupling to aligned information, not generic pooling.
+2. **Budget-swap, strictly clamped.** Exact stored-scalar counts, not
+   averaged: holo B=4096 → 0.087, holo B=128 → 0.502, fragment
+   B=4096 → 0.088. Budget, not arm identity, drives the 0.090 → 0.499 flip.
+3. **Hash-mismatch, fail-loud.** `--expect-sha256` verifies the seeds
    file before any metric and exits nonzero on mismatch. (Before
-   2026-12-26 the runner recorded the hash without verifying it; fixed,
-   history kept in `experiments/companion-break/results.md`.)
+   2026-12-26 the runner recorded the hash without verifying it;
+   fixed, history kept.) `check.py` runs the flipped-bit fixture
+   first, then happy path, claims schema, manifest integrity, and
+   deterministic-rerun identity — a refactor cannot quietly turn
+   verification back into a warning.
 
 ```bash
 python3 run_replication.py --seeds seeds.json --expect-sha256 <commitment-sha256> --families companion-break --out companion.json
-python3 check.py   # kit check: happy path + fail-loud flipped-bit fixture
-python3 experiments/companion-break/test_companion.py   # dummy-manifest hash test
-python3 experiments/companion-break/audit.py            # standalone, fresh seeds
+python3 check.py   # fail-loud + happy + claims + manifest + rerun
+python3 experiments/companion-break/audit.py   # standalone, fresh seeds
 ```
 
-`check.py` is the CI/check command: it runs the intact dummy fixture
-(happy path) **and** the committed flipped-bit fixture in `fixtures/`
-(dummy seeds, one bit flipped, documented hashes in
-`fixtures/FIXTURE.json`). The check fails if the flipped fixture exits
-0, writes a report, or stops printing `HASH MISMATCH` — so a refactor
-cannot quietly turn verification back into a warning.
+## R3 closure attempt: seed-specific truth (5/5, new version)
+
+Companion R3 failed because the original design gave roles no
+seed-specific information to carry. New preregistered version
+(`experiments/r3-seed-specific/`, fresh disjoint seeds): each run has
+its own truth mu_s~N(0,0.5). Unshuffled excess 1.214/1.209
+(translation-invariant), alignment shuffle −0.753/−0.754, cross-run
+shuffle **−0.575/−0.579** (collapse), and the common-truth control in
+the same code replicates the R3 pattern (1.213/1.211). 5/5 per set.
+The companion R3 FAIL stays in the record; this does not re-bar it.
+
+```bash
+python3 run_replication.py --seeds seeds.json --expect-sha256 <commitment-sha256> --families r3-seed-specific --out r3.json
+python3 experiments/r3-seed-specific/audit.py   # standalone, fresh seeds
+```
+
+Kit completeness audit (every family vs seed sensitivity / shuffle /
+budget clamp / hash): `KIT-AUDIT.md`. Runner also enforces seed-file
+schema and set1/set2 disjointness before any metric.
 
 ## What is pinned
 
