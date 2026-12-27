@@ -46,6 +46,33 @@ Read `0.75_holo_full_B128` (equal budget, expect near 0.499) and
 the frozen bars; EB-C1, EB-C2, EB-C4 are expected to FAIL again — that is
 the correction holding, not a bug.
 
+## Companion break tests (fast lane, ~5 s both sets internally)
+
+Three reviewer-requested falsification checks, preregistered in
+`experiments/companion-break/prereg.md`, results in its `results.md`
+(7/8 per set, one FAIL kept). Role-shuffle first:
+
+1. **Role-shuffled triad, matched eta=0.05.** Unshuffled excess 1.210/1.209.
+   Alignment shuffle (observer target coordinate-permuted, marginals/eta/
+   budget identical) collapses it to −0.756/−0.755. Cross-run shuffle
+   (healer target from another run) does **not** collapse it (1.211/1.211,
+   FAIL kept): the corrected reading estimates a common truth, so pairing
+   carries no seed-specific information. The surplus is structural coupling
+   to aligned information, not generic pooling.
+2. **Budget-swap, strictly clamped.** Exact stored-scalar counts asserted,
+   not averaged: holo B=4096 → 0.087/0.088, holo B=128 → 0.502/0.497,
+   fragment B=4096 → 0.088/0.088. Budget, not arm identity, drives the flip.
+3. **Hash-mismatch.** `--expect-sha256 <commitment>` verifies the seeds
+   file before any metric and exits nonzero on mismatch. (Before
+   2026-12-26 the runner recorded the hash without verifying it; fixed,
+   history kept in `experiments/companion-break/results.md`.)
+
+```bash
+python3 run_replication.py --seeds seeds.json --expect-sha256 <commitment-sha256> --families companion-break --out companion.json
+python3 experiments/companion-break/test_companion.py   # dummy-manifest hash test
+python3 experiments/companion-break/audit.py            # standalone, fresh seeds
+```
+
 ## What is pinned
 
 `claims.json` — 63 claims per seed set, each with its frozen bar (from the

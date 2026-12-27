@@ -22,7 +22,9 @@ Protocol:
    receiving seeds.
 2. Jean releases `SEALED-seeds.json` to the replicator. Replicator verifies
    its SHA-256 equals the hash above before running.
-3. Replicator runs `python3 run_replication.py --seeds SEALED-seeds.json`,
+3. Replicator runs `python3 run_replication.py --seeds SEALED-seeds.json
+   --expect-sha256 9b9cee34ca1ff91883ea456f634901f53c0a31d4f562b7029cbc3ba779ab0c88`
+   (runner verifies the hash before any metric and refuses on mismatch),
    reports **all** results via REPORT-TEMPLATE.md, pass or fail.
 4. After the report, the seed file may be published so anyone can re-run;
    a fresh sealed file is generated for any next replicator (seeds are

@@ -111,6 +111,26 @@ def run_family(fam, seeds, dna_seeds):
                 "EB-C3": med[(0.75, "original_holo_B4096_UNEQUAL_ref")], "EB-C4": med[(0.50, "fragment_B128")]}
         return {k: {"pass": bool(v), "value": vals[k]} for k, v in claims.items()} | \
                {"_extra": {"value": {f"{f}_{a}": v for (f, a), v in med.items()}, "note": "all median RMSE; best equal-budget at 75% is holo_full"}}
+    if fam == "companion-break":
+        m = load("cb", "experiments/companion-break/audit.py"); r = m.run_set(seeds)
+        t, b = r["triad_shuffle"], r["budget_swap"]
+        vals = {"CB-R1": t["excess_unshuffled"], "CB-R2": t["excess_alignment_shuffled"],
+                "CB-R3": t["excess_cross_run_shuffled"], "CB-R4": t["excess_label_shuffled"],
+                "CB-B1": b["median_rmse"]["holo_B4096"], "CB-B2": b["median_rmse"]["holo_B128"],
+                "CB-B3": b["median_rmse"]["fragment_B4096"], "CB-B4": b["stored_scalar_counts"]}
+        ordered = [t["claims"]["R1_unshuffled_gt_0.80"],
+                   t["claims"]["R2_alignment_collapses"],
+                   t["claims"]["R3_cross_run_collapses"],
+                   t["claims"]["R4_label_identity"],
+                   b["claims"]["B1_holo_B4096_le_0.12"],
+                   b["claims"]["B2_holo_B128_ge_0.35"],
+                   b["claims"]["B3_fragment_B4096_le_0.20"],
+                   b["claims"]["B4_exact_counts"]]
+        keys = ["CB-R1", "CB-R2", "CB-R3", "CB-R4", "CB-B1", "CB-B2", "CB-B3", "CB-B4"]
+        return {k: {"pass": bool(v), "value": vals[k]}
+                for k, v in zip(keys, ordered)} | \
+               {"_extra": {"value": {"triad": t, "budget": b},
+                           "note": "CB-R3 cross-run shuffle expected FAIL kept: c target is common truth, pairing shuffle does not collapse excess; alignment shuffle does"}}
     if fam == "dna-locality":
         m = load("dna", "experiments/dna-locality/audit.py"); r = m.evaluate(dna_seeds)
         keys = {"D1": "coarse", "D2": "fine", "D3": "diff_of_margins", "D4": "static_minus_sched", "D5": "sched_minus_random"}
@@ -118,13 +138,16 @@ def run_family(fam, seeds, dna_seeds):
                 "ci95": r["margins"][keys[k]]["ci95"]} for k, v in r["claims"].items()}
     raise ValueError(fam)
 
-FAMILIES = ["a3", "e3", "b3", "d3", "cascade-triad", "equal-budget-holo", "dna-locality"]
+FAMILIES = ["a3", "e3", "b3", "d3", "cascade-triad", "equal-budget-holo", "dna-locality", "companion-break"]
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds"); ap.add_argument("--out", default="replication-report.json")
     ap.add_argument("--make-dummy-seeds"); ap.add_argument("--derive-seeds"); ap.add_argument("--out-seeds")
     ap.add_argument("--families", default=",".join(FAMILIES))
+    ap.add_argument("--expect-sha256",
+                    help="commitment SHA-256 of the seeds file; verified "
+                         "BEFORE any metric, mismatch exits nonzero")
     a = ap.parse_args()
     if a.make_dummy_seeds:
         json.dump(derive("DUMMY-DRY-RUN-NOT-EXTERNAL"), open(a.make_dummy_seeds, "w"), indent=1)
@@ -134,7 +157,14 @@ def main():
         print("seeds written; COMMIT sha256 of that file publicly BEFORE running:")
         print(hashlib.sha256(open(a.out_seeds or "seeds.json", "rb").read()).hexdigest()); return
     if not a.seeds: ap.error("--seeds required")
-    seed_bytes = open(a.seeds, "rb").read(); seeds = json.loads(seed_bytes)
+    seed_bytes = open(a.seeds, "rb").read()
+    actual_sha = hashlib.sha256(seed_bytes).hexdigest()
+    if a.expect_sha256 and actual_sha != a.expect_sha256.strip().lower():
+        print(f"HASH MISMATCH: seeds file sha256 {actual_sha} != "
+              f"commitment {a.expect_sha256.strip().lower()}; "
+              "refusing to compute any metric", file=sys.stderr)
+        sys.exit(2)
+    seeds = json.loads(seed_bytes)
     claims = {c["id"]: c for c in json.load(open(os.path.join(HERE, "claims.json")))["claims"]}
     report = {"label": "replication run (label INTERNAL DRY-RUN yourself if seeds are dummy/internal)",
               "seeds_sha256": hashlib.sha256(seed_bytes).hexdigest(),
@@ -153,8 +183,9 @@ def main():
                     r["matches_expected"] = (r["pass"] == claims[cid]["expected_pass"])
             report["sets"][set_name][fam] = {"seconds": round(time.time() - t0, 1), "claims": res}
             scored = [r for k, r in res.items() if not k.startswith("_")]
+            pinned = [r for r in scored if "matches_expected" in r]
             print(set_name, fam, f"{sum(r['pass'] for r in scored)}/{len(scored)} PASS vs frozen bars;",
-                  f"{sum(r.get('matches_expected', False) for r in scored)}/{len(scored)} match expected verdict pattern",
+                  f"{sum(r['matches_expected'] for r in pinned)}/{len(pinned)} pinned match expected verdict pattern",
                   f"({report['sets'][set_name][fam]['seconds']}s)")
     report["total_seconds"] = round(time.time() - report["started_unix"], 1)
     json.dump(report, open(a.out, "w"), indent=1, default=str)
