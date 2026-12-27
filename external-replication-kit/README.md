@@ -12,6 +12,40 @@ brains, consciousness, gravity, spacetime, genetics, or medical benefit.
 the toys. External replication before this kit: **zero**. That is the point
 of this kit: someone else, withheld seeds, frozen bars, FAILs kept.
 
+## Break us first (under 5 minutes)
+
+Start with our weakest headline: the equal-budget holographic claim. It is
+the fastest way to break us, and a kit that leads with its own correction
+is the point.
+
+The claim, at 75% destruction: the original **unequal**-budget holographic
+arm (B=4096 stored scalars) replicates near median RMSE **0.090**, while
+the best **equal**-budget arm (B=128, same stored scalars as every other
+arm) lands near **0.499** — the 0.090 headline does not survive equal
+budget, and we publish that beside the headline, not under it. If the
+equal-budget arm does not land near 0.499 while the unequal arm replicates
+near 0.090, our own correction is wrong.
+
+Fastest check (this family only, ~2 seconds per seed set internally; the
+full 63-claim kit takes ~208 s — see `DRY-RUN.md`):
+
+```bash
+python3 run_replication.py --seeds seeds.json --families equal-budget-holo --out break-first.json
+```
+
+Sanity check without any commitment (does NOT count as replication):
+
+```bash
+python3 run_replication.py --make-dummy-seeds dummy.json
+python3 run_replication.py --seeds dummy.json --families equal-budget-holo --out dry.json
+```
+
+Read `0.75_holo_full_B128` (equal budget, expect near 0.499) and
+`0.75_original_holo_B4096_UNEQUAL_ref` (expect near 0.090) in the report's
+`_extra` block, both seed sets. Claims EB-C1..EB-C4 in `claims.json` pin
+the frozen bars; EB-C1, EB-C2, EB-C4 are expected to FAIL again — that is
+the correction holding, not a bug.
+
 ## What is pinned
 
 `claims.json` — 63 claims per seed set, each with its frozen bar (from the
