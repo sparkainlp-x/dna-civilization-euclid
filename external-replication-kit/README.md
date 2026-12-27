@@ -9,7 +9,7 @@ rolls nobody has seen, exactly where each happens.
 Classical toy simulations ONLY. No claim about nature, quantum mechanics,
 brains, consciousness, gravity, spacetime, genetics, or medical benefit.
 "Mirror / observer / healer / holographic / DNA" are mechanism labels inside
-the toys. External replication before this kit: **zero**. That is the point
+the toys. External replication to date: **zero** — internal dry-runs on dummy seeds do not count. That is the point
 of this kit: someone else, withheld seeds, frozen bars, FAILs kept.
 
 ## Break us first (under 5 minutes)
@@ -27,7 +27,7 @@ equal-budget arm does not land near 0.499 while the unequal arm replicates
 near 0.090, our own correction is wrong.
 
 Fastest check (this family only, ~2 seconds per seed set internally; the
-full 63-claim kit takes ~208 s — see `DRY-RUN.md`):
+full 76-claim kit takes a few minutes (see DRY-RUN.md timing) — see `DRY-RUN.md`):
 
 ```bash
 python3 run_replication.py --seeds seeds.json --families equal-budget-holo --out break-first.json
@@ -71,6 +71,7 @@ Three reviewer-requested falsification checks, preregistered in
 ```bash
 python3 run_replication.py --seeds seeds.json --expect-sha256 <commitment-sha256> --families companion-break --out companion.json
 python3 check.py   # fail-loud + happy + claims + manifest + rerun
+# CI: .github/workflows/kit-check.yml runs check.py on every push/PR
 python3 experiments/companion-break/audit.py   # standalone, fresh seeds
 ```
 
@@ -96,17 +97,16 @@ schema and set1/set2 disjointness before any metric.
 
 ## What is pinned
 
-`claims.json` — 63 claims per seed set, each with its frozen bar (from the
+`claims.json` — **76 claims per seed set** (kit v2: original 63 + companion-break 8 with CB-R3 expected to FAIL + r3-seed-specific 5; sealed seeds and commitment hash unchanged), each with its frozen bar (from the
 original preregistration, never moved), source repo/folder, internally
-observed value, and expected verdict. Two families reached 100% internally
-(A3 12/12, E3 11/11, both seed sets). Two families are at an honest ceiling
+observed value, and expected verdict. Families at 100% internally: A3 12/12, E3 11/11, r3-seed-specific 5/5 (both seed sets). Companion-break 7/8 with CB-R3 pinned expected-FAIL. Two families are at an honest ceiling
 (B3 7/12, D3 11/12) and three membrane audits keep their FAILs
 (cascade/triad, equal-budget holographic 1/4, DNA locality 5/5). Ceiling and
 kept FAILs are pinned as **expected to FAIL again**: if one flips to PASS on
 withheld seeds, that is a finding against the ceiling claim, reported as
 such — not a silent win.
 
-Headline pinned numbers (internal, see claims.json for all 63):
+Headline pinned numbers (internal, see claims.json for all 76):
 - A3: tracked/static 0.169/0.166 (bar ≤0.30), drift=0 ratio exactly 1.000,
   timid-mirror danger 1.259/1.262 (bar ≥1.20).
 - E3: max gated/raw 1.005 (bar ≤1.05, 125 cells), false-symmetry acceptance
@@ -149,7 +149,7 @@ python3 run_replication.py --seeds dummy.json --out dry.json
 
 ## Layout
 
-- `claims.json` — the 63 pinned claims.
+- `claims.json` — the 76 pinned claims (63 expected PASS, 13 expected FAIL).
 - `SEED-COMMITMENT.md` — withheld-seed protocol, both paths, seed hash.
 - `run_replication.py` — one-command runner + scorer.
 - `experiments/<family>/audit.py` — vendored experiment code, verbatim from

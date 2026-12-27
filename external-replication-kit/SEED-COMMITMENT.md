@@ -13,7 +13,7 @@ locality), stored sealed locally by Jean, **not published anywhere**. Its
 commitment:
 
 - SHA-256 of `SEALED-seeds.json`: `9b9cee34ca1ff91883ea456f634901f53c0a31d4f562b7029cbc3ba779ab0c88`
-- Claim thresholds: `claims.json` (63 claims/set, frozen bars, expected
+- Claim thresholds: `claims.json` (76 claims/set, kit v2; sealed seeds/hash unchanged from v1, frozen bars, expected
   verdict pattern including ceiling FAILs).
 
 Protocol:

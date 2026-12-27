@@ -29,7 +29,7 @@ verified by rerun 7/8).
 
 Remaining gaps logic cannot close here: external replication still
 zero (needs a person, withheld seeds); companion-break and
-r3-seed-specific are unpinned in claims.json (63 pinned claims
+r3-seed-specific pinned in claims.json kit v2 (76 pinned claims
 unchanged — pinning them is a versioned kit decision for Jean);
 CI workflow file cannot ride the GitHub App snapshot push (Jean adds
 via web UI); no claim family has a compute/time budget clamp beyond

@@ -140,7 +140,7 @@ def run_family(fam, seeds, dna_seeds):
         return {f"R3S-{k.split('_')[0]}": {"pass": bool(v), "value": vals[f"R3S-{k.split('_')[0]}"]}
                 for k, v in r["claims"].items()} | \
                {"_extra": {"value": {"seed_specific": ss, "common_truth_control": ct},
-                           "note": "new version; companion-break CB-R3 FAIL kept; not in 63 pinned claims"}}
+                           "note": "pinned in 76-claim kit v2; companion-break CB-R3 FAIL kept"}}
     if fam == "dna-locality":
         m = load("dna", "experiments/dna-locality/audit.py"); r = m.evaluate(dna_seeds)
         keys = {"D1": "coarse", "D2": "fine", "D3": "diff_of_margins", "D4": "static_minus_sched", "D5": "sched_minus_random"}
@@ -148,7 +148,7 @@ def run_family(fam, seeds, dna_seeds):
                 "ci95": r["margins"][keys[k]]["ci95"]} for k, v in r["claims"].items()}
     raise ValueError(fam)
 
-FAMILIES = ["a3", "e3", "b3", "d3", "cascade-triad", "equal-budget-holo", "dna-locality", "companion-break"]
+FAMILIES = ["a3", "e3", "b3", "d3", "cascade-triad", "equal-budget-holo", "dna-locality", "companion-break", "r3-seed-specific"]
 
 def main():
     ap = argparse.ArgumentParser()

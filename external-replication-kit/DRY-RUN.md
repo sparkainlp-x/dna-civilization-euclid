@@ -32,3 +32,16 @@ order of minutes on a laptop CPU.
 Per set: 51/63 PASS vs frozen bars, 12/63 FAIL — all 12 FAILs are the
 pinned ceiling/kept FAILs, so 63/63 verdicts match the expected pattern on
 both dummy sets. FAILs kept, bars unmoved.
+
+## Kit v2 dry-run (76 claims, 2026-12-26 evening)
+
+Companion-break (8, CB-R3 expected FAIL) + r3-seed-specific (5) pinned:
+63 -> **76 claims/set** (63 expected PASS, 13 expected FAIL). Sealed seeds
+and commitment hash unchanged. Full dummy-seed run, all 9 families,
+both sets: **194.4 s** total.
+
+Per set: **63/76 PASS** vs frozen bars, 13/76 FAIL — every FAIL is a
+pinned ceiling/kept FAIL (P1-P5, K3 inversion depth, CT-A1/B3/B4,
+EB-C1/C2/C4, CB-R3), so **76/76 verdicts match the expected pattern**
+on both dummy sets. Companion-break 7/8, r3-seed-specific 5/5 per set.
+Internal only; external replication remains **zero**.

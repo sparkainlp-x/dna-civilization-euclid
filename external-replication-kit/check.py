@@ -57,19 +57,20 @@ def main():
         assert r.returncode == 0, r.stdout + r.stderr
         assert os.path.exists(out2)
         print("happy path PASS: intact dummy verified and ran")
-    # Claims schema: 63 pinned, unique ids, known families, frozen bars.
+    # Claims schema: 76 pinned, unique ids, known families, frozen bars.
     doc = json.load(open(os.path.join(KIT, "claims.json")))
     claims = doc["claims"]
-    assert doc["n_claims_per_set"] == len(claims) == 63, len(claims)
+    assert doc["n_claims_per_set"] == len(claims) == 76, len(claims)
     ids = [c["id"] for c in claims]
-    assert len(set(ids)) == 63, "duplicate claim ids"
+    assert len(set(ids)) == 76, "duplicate claim ids"
     known = {"a3", "e3", "b3", "d3", "cascade-triad",
-             "equal-budget-holo", "dna-locality"}
+             "equal-budget-holo", "dna-locality",
+             "companion-break", "r3-seed-specific"}
     for c in claims:
         assert c["family"] in known, c
         assert isinstance(c["expected_pass"], bool), c
         assert c["frozen_bar"] and c["source"] and c["observed_internal"], c
-    print("claims schema PASS (63 pinned, unique, frozen bars present)")
+    print("claims schema PASS (76 pinned, unique, frozen bars present)")
     # Manifest integrity: every listed kit file matches its SHA-256.
     man = os.path.join(KIT, "MANIFEST.sha256")
     n = 0

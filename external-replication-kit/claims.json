@@ -2,7 +2,7 @@
  "title": "Pinned claims \u2014 external replication kit 2026-12-26",
  "limits": "Classical toy simulations ONLY. No claim about nature, quantum mechanics, brains, consciousness, gravity, spacetime, genetics, or medical benefit. External replication before this kit: zero. Bars frozen in original preregs, never moved; FAILs kept.",
  "scoring": "PASS/FAIL vs frozen_bar per withheld seed set; matches_expected compares verdict to expected_pass (ceiling/kept FAILs expected to FAIL again).",
- "n_claims_per_set": 63,
+ "n_claims_per_set": 76,
  "claims": [
   {
    "id": "C1_tracked_beats_static",
@@ -570,6 +570,124 @@
    "expected_pass": true,
    "observed_internal": "+0.0162 [0.0131,0.0194] / +0.0164 [0.0134,0.0195]",
    "expected_direction": "PASS on both withheld sets; margins survive Bonferroni over 132 claims/set (8/8 headline, exploratory note)"
+  },
+  {
+   "id": "CB-R1",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "unshuffled triad excess (eta=0.05) > 0.80",
+   "expected_pass": true,
+   "observed_internal": "1.210 / 1.209",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "CB-R2",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "alignment-shuffled excess <= 0.25 AND drop vs unshuffled >= 0.75",
+   "expected_pass": true,
+   "observed_internal": "-0.756 / -0.755 (drop ~1.97)",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "CB-R3",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "cross-run-shuffled excess <= 0.25",
+   "expected_pass": false,
+   "observed_internal": "1.211 / 1.211 (FAIL kept: common truth, pairing carries no seed-specific info)",
+   "expected_direction": "FAIL again (kept FAIL); PASS would be a finding"
+  },
+  {
+   "id": "CB-R4",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "label-shuffled excess equals unshuffled within 1e-9",
+   "expected_pass": true,
+   "observed_internal": "1.210 / 1.209 (identity)",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "CB-B1",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "75% destruction: holo B4096 median RMSE <= 0.12 (strict clamp)",
+   "expected_pass": true,
+   "observed_internal": "0.087 / 0.088",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "CB-B2",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "75%: holo B128 median RMSE >= 0.35 (flip persists, strict clamp)",
+   "expected_pass": true,
+   "observed_internal": "0.502 / 0.497",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "CB-B3",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "75%: fragment B4096 median RMSE <= 0.20 (budget swap)",
+   "expected_pass": true,
+   "observed_internal": "0.088 / 0.088",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "CB-B4",
+   "family": "companion-break",
+   "source": "experiments/companion-break (prereg frozen 2026-12-26); internal 7/8 per set, fresh seeds 2026128701-2026128828/2026129701-2026129828; runner scores per set on kit seeds",
+   "frozen_bar": "exact stored-scalar counts asserted equal within each budget tier (128/4096)",
+   "expected_pass": true,
+   "observed_internal": "counts exact per arm, not averaged",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "R3S-S1",
+   "family": "r3-seed-specific",
+   "source": "experiments/r3-seed-specific (prereg frozen+sha256 2026-12-26); internal 5/5 per set, fresh seeds 2026130101-2026130228/2026131101-2026131228; runner scores per set on kit seeds",
+   "frozen_bar": "seed-specific truth: unshuffled excess > 0.80",
+   "expected_pass": true,
+   "observed_internal": "1.214 / 1.209",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "R3S-S2",
+   "family": "r3-seed-specific",
+   "source": "experiments/r3-seed-specific (prereg frozen+sha256 2026-12-26); internal 5/5 per set, fresh seeds 2026130101-2026130228/2026131101-2026131228; runner scores per set on kit seeds",
+   "frozen_bar": "alignment shuffle excess <= 0.25 AND drop >= 0.75",
+   "expected_pass": true,
+   "observed_internal": "-0.753 / -0.754",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "R3S-S3",
+   "family": "r3-seed-specific",
+   "source": "experiments/r3-seed-specific (prereg frozen+sha256 2026-12-26); internal 5/5 per set, fresh seeds 2026130101-2026130228/2026131101-2026131228; runner scores per set on kit seeds",
+   "frozen_bar": "cross-run shuffle excess <= 0.25 AND drop >= 0.75 (R3 closure)",
+   "expected_pass": true,
+   "observed_internal": "-0.575 / -0.579 (collapse ~1.79)",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "R3S-S4",
+   "family": "r3-seed-specific",
+   "source": "experiments/r3-seed-specific (prereg frozen+sha256 2026-12-26); internal 5/5 per set, fresh seeds 2026130101-2026130228/2026131101-2026131228; runner scores per set on kit seeds",
+   "frozen_bar": "label shuffle identity within 1e-9",
+   "expected_pass": true,
+   "observed_internal": "1.214 / 1.209",
+   "expected_direction": "PASS on both withheld sets"
+  },
+  {
+   "id": "R3S-S5",
+   "family": "r3-seed-specific",
+   "source": "experiments/r3-seed-specific (prereg frozen+sha256 2026-12-26); internal 5/5 per set, fresh seeds 2026130101-2026130228/2026131101-2026131228; runner scores per set on kit seeds",
+   "frozen_bar": "common-truth control cross-run excess > 0.80 (R3 pattern replicates)",
+   "expected_pass": true,
+   "observed_internal": "1.213 / 1.211",
+   "expected_direction": "PASS on both withheld sets"
   }
- ]
+ ],
+ "version_note": "v2 2026-12-26 evening: companion-break (8, CB-R3 expected FAIL) + r3-seed-specific (5) pinned; 63 -> 76 claims/set; sealed seeds/commitment hash unchanged; hash-verifier H1/H2 are check.py fixture tests, not seed-set claims."
 }

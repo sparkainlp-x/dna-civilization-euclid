@@ -32,4 +32,4 @@ pooling, not labels.
 
 Run: `python3 audit.py` (standalone, fresh seeds above) or via kit
 runner `--families r3-seed-specific` (kit seed sets; not part of the
-63 pinned claims).
+76 pinned claims, kit v2).
