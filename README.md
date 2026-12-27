@@ -32,7 +32,7 @@ Run: `python3 sim.py` · `python3 sim_v2.py` · `python3 sim_v3.py` ·
 
 Abstract symbol labels in the model, named for the public game:
 1. 🪪 Identity · 2. 🎭 Culture · 3. 📖 Story · 4. 🗣️ Language ·
-5. 💙 Dignity · 6. 🕯️ Memory. Each meaning keeps its own anchor-home;
+5. 💙 Dignity · 6. 🧠 Memory. Each meaning keeps its own anchor-home;
 names are labels only, no consciousness claim.
 
 ## Play
