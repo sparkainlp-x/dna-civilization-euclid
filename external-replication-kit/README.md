@@ -69,9 +69,17 @@ Three reviewer-requested falsification checks, preregistered in
 
 ```bash
 python3 run_replication.py --seeds seeds.json --expect-sha256 <commitment-sha256> --families companion-break --out companion.json
+python3 check.py   # kit check: happy path + fail-loud flipped-bit fixture
 python3 experiments/companion-break/test_companion.py   # dummy-manifest hash test
 python3 experiments/companion-break/audit.py            # standalone, fresh seeds
 ```
+
+`check.py` is the CI/check command: it runs the intact dummy fixture
+(happy path) **and** the committed flipped-bit fixture in `fixtures/`
+(dummy seeds, one bit flipped, documented hashes in
+`fixtures/FIXTURE.json`). The check fails if the flipped fixture exits
+0, writes a report, or stops printing `HASH MISMATCH` — so a refactor
+cannot quietly turn verification back into a warning.
 
 ## What is pinned
 

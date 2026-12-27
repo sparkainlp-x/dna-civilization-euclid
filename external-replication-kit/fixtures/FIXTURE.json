@@ -1,0 +1,9 @@
+{
+ "fixture": "DUMMY ONLY - dry-run seeds, never real sealed seeds",
+ "intact_file": "dummy-seeds.json",
+ "intact_sha256": "4b2b6e4c0ab950aa5240634c2dca5af7bbacc2e115fe387b958928e057973492",
+ "flipped_file": "dummy-seeds-flipped-bit.json",
+ "flipped_sha256": "de7bd85ded6156002b0c750a3ad29679641c61a63fc28439a818e50caa071fdd",
+ "flip": "one bit (XOR 0x01) at byte offset 4734 of intact file",
+ "expected": "runner with --expect-sha256 intact_sha256 must exit nonzero, print HASH MISMATCH, write no report for flipped file; intact file must pass"
+}
